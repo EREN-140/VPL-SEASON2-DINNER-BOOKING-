@@ -1,0 +1,1583 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPL Season 2 – 2026 | Valand Premiere League </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+ 
+<style>
+/* ─── RESET & ROOT ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #06080d;
+  --bg2:       #0c1018;
+  --bg3:       #111620;
+  --gold:      #f5c842;
+  --gold2:     #e8a800;
+  --green:     #2adf7a;
+  --green2:    #1ab85e;
+  --red:       #ff4444;
+  --white:     #f0f4ff;
+  --muted:     #6b7890;
+  --border:    rgba(245, 200, 66, 0.15);
+  --card-bg:   rgba(255,255,255,0.03);
+  --card-border: rgba(255,255,255,0.07);
+  --shadow:    0 20px 60px rgba(0,0,0,0.6);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'Rajdhani', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Noise texture */
+.noise {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ─── TYPOGRAPHY ─── */
+.accent { color: var(--gold); }
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green);
+  border: 1px solid var(--green2);
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  margin-bottom: 48px;
+}
+
+/* ─── CONTAINER ─── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.section {
+  padding: 100px 0;
+}
+
+/* ─── NAVBAR ─── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.navbar.scrolled {
+  background: rgba(6,8,13,0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+}
+.nav-logo em {
+  color: var(--gold);
+  font-style: normal;
+}
+.logo-icon { font-size: 1.4rem; }
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 8px;
+  align-items: center;
+}
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--gold) !important;
+  color: var(--bg) !important;
+  font-weight: 700 !important;
+}
+.nav-cta:hover { background: var(--gold2) !important; transform: translateY(-1px); }
+
+/* hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: rgba(6,8,13,0.98);
+  padding: 16px 24px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.mobile-menu a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--card-border);
+  letter-spacing: 0.05em;
+}
+.mobile-menu a:last-child { border-bottom: none; color: var(--gold); }
+.mobile-menu.open { display: flex; }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  padding: 80px 24px 100px;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.pitch-lines {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 59px,
+      rgba(42,223,122,0.03) 60px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 59px,
+      rgba(42,223,122,0.03) 60px
+    );
+}
+.stadium-glow {
+  position: absolute;
+  top: -20%;
+  width: 60%;
+  height: 80%;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.12;
+}
+.glow-left  { left: -10%; background: var(--green); }
+.glow-right { right: -10%; background: var(--gold); }
+.floodlight {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.06;
+  background: #fff;
+}
+.fl-tl { top: -60px; left: -60px; }
+.fl-tr { top: -60px; right: -60px; }
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+}
+.hero-org {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 16px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+.vpl {
+  display: block;
+  font-size: clamp(6rem, 20vw, 14rem);
+  background: linear-gradient(135deg, var(--gold) 0%, #fff8dc 50%, var(--gold2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 40px rgba(245,200,66,0.35));
+}
+.season {
+  display: block;
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: var(--white);
+  letter-spacing: 0.3em;
+}
+.season em { color: var(--gold); font-style: normal; }
+.hero-sub {
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+.hero-date { margin-bottom: 20px; }
+.date-badge {
+  display: inline-block;
+  background: rgba(42,223,122,0.12);
+  border: 1px solid var(--green2);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  padding: 6px 20px;
+  border-radius: 30px;
+}
+.hero-tagline {
+  font-size: 1.1rem;
+  color: rgba(240,244,255,0.65);
+  font-style: italic;
+  margin-bottom: 36px;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ─── BUTTONS ─── */
+.btn-primary {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  padding: 14px 32px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(245,200,66,0.35);
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(245,200,66,0.5);
+}
+.btn-ghost {
+  display: inline-block;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 13px 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(240,244,255,0.2);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+.scroll-hint span {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ─── ABOUT ─── */
+.about { background: var(--bg2); }
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.about-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 36px 28px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.about-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+.about-icon { font-size: 2.5rem; margin-bottom: 16px; }
+.about-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+.about-card p { color: rgba(240,244,255,0.65); line-height: 1.7; }
+
+/* ─── MARQUEE ─── */
+.schedule-banner {
+  background: var(--gold);
+  padding: 0;
+  overflow: hidden;
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+.marquee-track { overflow: hidden; width: 100%; }
+.marquee-inner {
+  display: flex;
+  gap: 40px;
+  white-space: nowrap;
+  animation: marquee 25s linear infinite;
+  width: max-content;
+  align-items: center;
+  height: 52px;
+}
+.marquee-inner span {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  color: var(--bg);
+}
+.marquee-inner .dot { color: rgba(6,8,13,0.4); font-size: 0.5rem; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── ORGANIZERS ─── */
+.organizers { background: var(--bg); }
+.org-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.org-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: border-color 0.3s, transform 0.2s;
+}
+.org-card:hover {
+  border-color: rgba(42,223,122,0.4);
+  transform: translateX(4px);
+}
+.org-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), #0e8c45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--bg);
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+}
+.org-info h4 {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+.org-info a {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: block;
+}
+.org-info a:hover { text-decoration: underline; }
+.role-badge {
+  display: inline-block;
+  background: rgba(245,200,66,0.15);
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 2px;
+}
+
+/* ─── VENUE ─── */
+.venue { background: var(--bg2); }
+.venue-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 0;
+}
+.venue-info {
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.venue-icon-wrap { font-size: 3rem; }
+.venue-info h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+}
+.venue-info p { color: rgba(240,244,255,0.7); }
+.venue-dates { color: var(--green) !important; font-weight: 600; }
+.btn-map {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--green), var(--green2));
+  color: var(--bg);
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  margin-top: 8px;
+  width: fit-content;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(42,223,122,0.3);
+}
+.btn-map:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(42,223,122,0.45); }
+.venue-map-embed {
+  position: relative;
+  min-height: 300px;
+}
+.venue-map-embed iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  filter: grayscale(0.3) brightness(0.8);
+  display: block;
+}
+.map-overlay-link {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: rgba(6,8,13,0.85);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s;
+}
+.map-overlay-link:hover { background: rgba(245,200,66,0.15); }
+
+/* ─── BOOKING ─── */
+.booking {
+  background: var(--bg);
+  position: relative;
+}
+.booking::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.booking-sub {
+  color: rgba(240,244,255,0.65);
+  font-size: 1.1rem;
+  margin-top: -32px;
+  margin-bottom: 48px;
+}
+.booking-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Payment card */
+.payment-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  position: sticky;
+  top: 84px;
+}
+.payment-header { margin-bottom: 16px; }
+.payment-badge {
+  display: inline-block;
+  background: rgba(42,223,122,0.12);
+  border: 1px solid var(--green2);
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+.payment-note {
+  font-size: 0.95rem;
+  color: rgba(240,244,255,0.65);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+.qr-wrap {
+  background: #06080D;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.qr-img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+.upi-name {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.upi-label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.upi-name strong { font-size: 1.1rem; color: var(--gold); }
+
+.price-guide {
+  background: rgba(0,0,0,0.3);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.9rem;
+}
+.price-row:last-child { border-bottom: none; }
+.price-row span { color: rgba(240,244,255,0.65); }
+.price-row strong { color: var(--gold); }
+
+/* Form card */
+.form-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 36px 32px;
+}
+.form-header { margin-bottom: 28px; }
+.form-group {
+  margin-bottom: 22px;
+}
+.form-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  color: rgba(240,244,255,0.85);
+}
+.req { color: var(--red); }
+.form-group input[type="text"],
+.form-group input[type="tel"] {
+  width: 100%;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 13px 16px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245,200,66,0.1);
+}
+.form-group input::placeholder { color: var(--muted); }
+
+/* Counter */
+.counter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: fit-content;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.counter-btn {
+  width: 48px;
+  height: 48px;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  font-family: var(--font-body);
+}
+.counter-btn:hover { background: rgba(245,200,66,0.15); color: var(--gold); }
+.counter-val {
+  min-width: 48px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+/* Amount display */
+.amount-display {
+  background: linear-gradient(135deg, rgba(245,200,66,0.08), rgba(245,200,66,0.03));
+  border: 1px solid rgba(245,200,66,0.25);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.amount-display span {
+  font-weight: 600;
+  color: rgba(240,244,255,0.75);
+}
+.amount-display strong {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+/* File upload */
+.file-upload-wrap { position: relative; }
+.file-upload-wrap input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+.file-upload-ui {
+  background: rgba(0,0,0,0.3);
+  border: 2px dashed rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: pointer;
+}
+.file-upload-wrap:hover .file-upload-ui,
+.file-upload-ui.dragover {
+  border-color: var(--gold);
+  background: rgba(245,200,66,0.05);
+}
+.upload-icon { font-size: 2rem; display: block; margin-bottom: 8px; }
+.file-upload-ui p { color: rgba(240,244,255,0.7); font-weight: 600; margin-bottom: 4px; }
+.upload-hint { font-size: 0.8rem; color: var(--muted); }
+
+.file-preview {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--green2);
+}
+.file-preview img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  display: block;
+}
+.remove-file {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(6,8,13,0.85);
+  color: var(--red);
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 3;
+  transition: background 0.2s;
+}
+.remove-file:hover { background: rgba(255,68,68,0.15); }
+
+/* Book button */
+.btn-book {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  padding: 16px 24px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 4px 24px rgba(245,200,66,0.4);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+}
+.btn-book:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(245,200,66,0.55);
+}
+.btn-book:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.btn-loader {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(6,8,13,0.3);
+  border-top-color: var(--bg);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.form-disclaimer {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+  z-index: 500;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.modal-overlay[style*="none"] { display: none !important; }
+.modal-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 48px 40px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  animation: modalIn 0.3s ease-out;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-icon { font-size: 3.5rem; margin-bottom: 16px; }
+.modal-box h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+.modal-box p {
+  color: rgba(240,244,255,0.7);
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--card-border);
+  padding: 60px 0 40px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.footer-org {
+  color: rgba(240,244,255,0.7);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.footer-dates {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-credit {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ─── REVEAL ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.3s; }
+.delay-3 { transition-delay: 0.45s; }
+.delay-4 { transition-delay: 0.6s; }
+.delay-5 { transition-delay: 0.75s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  .booking-wrapper { grid-template-columns: 1fr; }
+  .venue-card { grid-template-columns: 1fr; }
+  .payment-card { position: static; }
+
+  .hero { padding-top: 80px; }
+  .vpl { font-size: clamp(5rem, 22vw, 10rem); }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 70px 0; }
+  .form-card { padding: 24px 20px; }
+  .payment-card { padding: 24px 20px; }
+  .modal-box { padding: 32px 24px; }
+  .venue-info { padding: 28px 24px; }
+}
+
+</style>
+
+<script>
+/* =====================================================
+   VPL Season 2 – JavaScript
+   WhatsApp Booking via imgbb image upload
+   ===================================================== */
+
+// ── CONFIG ─────────────────────────────────────────────
+// Get a FREE API key at https://imgbb.com/login → API
+// Replace the value below with your own imgbb API key.
+const IMGBB_API_KEY = "dd2c23b4b58b938a43b8fe9578411bd3"; // ← Replace this
+const WHATSAPP_NUMBER = "916353039609";
+// ───────────────────────────────────────────────────────
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // ── Navbar scroll effect ──────────────────────────────
+  const navbar = document.getElementById("navbar");
+  window.addEventListener("scroll", () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 60);
+  });
+
+  // ── Mobile hamburger ──────────────────────────────────
+  const hamburger = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
+  hamburger.addEventListener("click", () => {
+    mobileMenu.classList.toggle("open");
+  });
+  mobileMenu.querySelectorAll("a").forEach(a =>
+    a.addEventListener("click", () => mobileMenu.classList.remove("open"))
+  );
+
+  // ── Reveal on scroll ─────────────────────────────────
+  const revealObserver = new IntersectionObserver(
+    (entries) => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("visible"); }
+    }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+  // ── Person Counter ───────────────────────────────────
+  let persons = 1;
+  const countEl   = document.getElementById("personCount");
+  const totalEl   = document.getElementById("totalAmount");
+  const decBtn    = document.getElementById("decreaseBtn");
+  const incBtn    = document.getElementById("increaseBtn");
+
+  function updateCount(val) {
+    persons = Math.max(1, Math.min(val, 50));
+    countEl.textContent = persons;
+    totalEl.textContent = `₹${persons * 10}`;
+  }
+
+  decBtn.addEventListener("click", () => updateCount(persons - 1));
+  incBtn.addEventListener("click", () => updateCount(persons + 1));
+
+  // ── File Upload Preview ──────────────────────────────
+  const fileInput    = document.getElementById("screenshot");
+  const fileUI       = document.getElementById("fileUploadUI");
+  const filePreview  = document.getElementById("filePreview");
+  const previewImg   = document.getElementById("previewImg");
+  const removeBtn    = document.getElementById("removeFile");
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      previewImg.src = e.target.result;
+      fileUI.style.display = "none";
+      filePreview.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+  });
+
+  removeBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    fileInput.value = "";
+    previewImg.src = "";
+    filePreview.style.display = "none";
+    fileUI.style.display = "block";
+  });
+
+  // Drag & drop visual
+  const uploadWrap = document.getElementById("fileUploadWrap");
+  uploadWrap.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    fileUI.classList.add("dragover");
+  });
+  uploadWrap.addEventListener("dragleave", () => fileUI.classList.remove("dragover"));
+  uploadWrap.addEventListener("drop", (e) => {
+    e.preventDefault();
+    fileUI.classList.remove("dragover");
+  });
+
+  // ── Form Submission ───────────────────────────────────
+  const submitBtn  = document.getElementById("submitBtn");
+  const btnText    = document.getElementById("btnText");
+  const btnLoader  = document.getElementById("btnLoader");
+  const modal      = document.getElementById("successModal");
+  const closeModal = document.getElementById("closeModal");
+
+  closeModal.addEventListener("click", () => {
+    modal.style.display = "none";
+  });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.style.display = "none";
+  });
+
+  submitBtn.addEventListener("click", async () => {
+    const name   = document.getElementById("name").value.trim();
+    const phone  = document.getElementById("phone").value.trim();
+    const file   = fileInput.files[0];
+
+    // Validation
+    if (!name)  { showError("Please enter your full name."); return; }
+    if (!phone || phone.length < 10) { showError("Please enter a valid 10-digit phone number."); return; }
+    if (!file)  { showError("Please upload your payment screenshot."); return; }
+
+    // Loading state
+    setLoading(true);
+
+    try {
+      let imageUrl = "";
+
+      if (IMGBB_API_KEY && IMGBB_API_KEY !== "YOUR_IMGBB_API_KEY") {
+        // Upload to imgbb
+        imageUrl = await uploadToImgbb(file);
+      } else {
+        // Fallback: no image hosting configured, still send text details
+        imageUrl = "(Screenshot uploaded – please check WhatsApp)";
+      }
+
+      // Build WhatsApp message
+      const msg = buildWhatsAppMessage({ name, phone, persons, imageUrl });
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+      // Open WhatsApp
+      window.open(waUrl, "_blank");
+
+      // Show success
+      modal.style.display = "flex";
+      resetForm();
+
+    } catch (err) {
+      console.error(err);
+
+      // Even if image upload fails, still open WhatsApp with text details
+      const msg = buildWhatsAppMessage({
+        name, phone, persons,
+        imageUrl: "(Please attach payment screenshot manually)"
+      });
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank");
+      modal.style.display = "flex";
+      resetForm();
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // ── Helpers ───────────────────────────────────────────
+
+  async function uploadToImgbb(file) {
+    const formData = new FormData();
+    formData.append("image", file);
+    formData.append("key", IMGBB_API_KEY);
+
+    const res = await fetch("https://api.imgbb.com/1/upload", {
+      method: "POST",
+      body: formData
+    });
+    const json = await res.json();
+    if (!json.success) throw new Error("imgbb upload failed");
+    return json.data.url;
+  }
+
+  function buildWhatsAppMessage({ name, phone, persons, imageUrl }) {
+    const total = persons * 10;
+    const lines = [
+      "🏏 *VPL Season 2 – 2026*",
+      "🎟 *DINNER TICKET BOOKING*",
+      "━━━━━━━━━━━━━━━━━━━━",
+      `👤 *Name:* ${name}`,
+      `📱 *Phone:* ${phone}`,
+      `👥 *Number of Persons:* ${persons}`,
+      `💰 *Total Amount Paid:* ₹${total}`,
+      "━━━━━━━━━━━━━━━━━━━━",
+      `🖼 *Payment Screenshot:* ${imageUrl}`,
+      "━━━━━━━━━━━━━━━━━━━━",
+      "📅 Dinner Details: 31 March 2026, 07.00 PM ",
+      "🏟 Savaso Juth Limbach Samaj",
+      "",
+      "_Please confirm this booking. Thank you!_ 🙏"
+    ];
+    return lines.join("\n");
+  }
+
+  function setLoading(state) {
+    submitBtn.disabled = state;
+    btnText.style.display  = state ? "none" : "inline";
+    btnLoader.style.display = state ? "block" : "none";
+  }
+
+  function resetForm() {
+    document.getElementById("name").value = "";
+    document.getElementById("phone").value = "";
+    updateCount(1);
+    fileInput.value = "";
+    previewImg.src = "";
+    filePreview.style.display = "none";
+    fileUI.style.display = "block";
+  }
+
+  function showError(msg) {
+    // Simple inline alert styled to match
+    const existing = document.getElementById("vpl-error");
+    if (existing) existing.remove();
+
+    const err = document.createElement("div");
+    err.id = "vpl-error";
+    err.style.cssText = `
+      background: rgba(255,68,68,0.12);
+      border: 1px solid rgba(255,68,68,0.4);
+      color: #ff7070;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      font-family: 'Rajdhani', sans-serif;
+    `;
+    err.textContent = "⚠️ " + msg;
+    submitBtn.parentNode.insertBefore(err, submitBtn);
+    setTimeout(() => err.remove(), 4000);
+  }
+
+});
+
+</script>
+
+
+
+ <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── NOISE OVERLAY ─── -->
+  <div class="noise"></div>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">🏏</span>
+        <span class="logo-text">VPL <em>S2</em></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#organizers">Team</a></li>
+        <li><a href="#location">Venue</a></li>
+        <li><a href="#book" class="nav-cta">🎟 Dinner Ticket</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#organizers">Team</a>
+      <a href="#location">Venue</a>
+      <a href="#book">🎟 Book Ticket</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <header class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="pitch-lines"></div>
+      <div class="stadium-glow glow-left"></div>
+      <div class="stadium-glow glow-right"></div>
+      <div class="floodlight fl-tl"></div>
+      <div class="floodlight fl-tr"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-org reveal">Savaso Juth Limbach Samaj Presents</p>
+      <h1 class="hero-title reveal delay-1">
+        <span class="vpl">VPL</span>
+        <span class="season">Season <em>2</em></span>
+      </h1>
+      <p class="hero-sub reveal delay-2">Valand Première League &nbsp;·&nbsp; 2026</p>
+      <div class="hero-date reveal delay-3">
+        <span class="date-badge">21 MAR – 31 MAR 2026</span>
+      </div>
+      <p class="hero-tagline reveal delay-4">"The Youth Cricket Community Warmly Welcomes You"</p>
+      <div class="hero-actions reveal delay-5">
+        <a href="#book" class="btn-primary">🎟 Book Dinner Ticket &nbsp;·&nbsp; ₹20</a>
+        <a href="#about" class="btn-ghost">Explore →</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </header>
+
+  <!-- ─── ABOUT ─── -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-tag">About the Tournament</div>
+      <h2 class="section-title">Cricket That <br/><span class="accent">Unites Us</span></h2>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <div class="about-icon">🏆</div>
+          <h3>Season 2</h3>
+          <p>The second edition of Valand Première League, bigger and better than ever, celebrating the spirit of cricket within our community.</p>
+        </div>
+        <div class="about-card reveal delay-1">
+          <div class="about-icon">🤝</div>
+          <h3>Community Spirit</h3>
+          <p>Organized by the youth of Savaso Juth Limbach Samaj, bringing together families, friends, and cricket lovers.</p>
+        </div>
+        <div class="about-card reveal delay-2">
+          <div class="about-icon">🌟</div>
+          <h3>11 Days of Action</h3>
+          <p>Packed with thrilling matches, from 21st to 31st March 2026. Come cheer, play, and be part of the celebration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SCHEDULE BANNER ─── -->
+  <section class="schedule-banner" id="schedule">
+    <div class="marquee-track">
+      <div class="marquee-inner">
+        <span>🏏 VPL Season 2</span>
+        <span class="dot">●</span>
+        <span>21 March – 31 March 2026</span>
+        <span class="dot">●</span>
+        <span>Savaso Juth Limbach Samaj</span>
+        <span class="dot">●</span>
+        <span>🎟 Dinner Ticket ₹20 Only</span>
+        <span class="dot">●</span>
+        <span>🏏 VPL Season 2</span>
+        <span class="dot">●</span>
+        <span>21 March – 31 March 2026</span>
+        <span class="dot">●</span>
+        <span>Savaso Juth Limbach Samaj</span>
+        <span class="dot">●</span>
+        <span>🎟 Dinner Ticket ₹20 Only</span>
+        <span class="dot">●</span>
+		<span>🏏 VPL Season 2</span>
+        <span class="dot">●</span>
+        <span>21 March – 31 March 2026</span>
+        <span class="dot">●</span>
+        <span>Savaso Juth Limbach Samaj</span>
+        <span class="dot">●</span>
+        <span>🎟 Dinner Ticket ₹20 Only</span>
+        <span class="dot">●</span>
+        <span>🏏 VPL Season 2</span>
+        <span class="dot">●</span>
+        <span>21 March – 31 March 2026</span>
+        <span class="dot">●</span>
+        <span>Savaso Juth Limbach Samaj</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ORGANIZERS ─── -->
+  <section class="section organizers" id="organizers">
+    <div class="container">
+      <div class="section-tag">Meet the Team</div>
+      <h2 class="section-title">Tournament <span class="accent">Organizers</span></h2>
+      <div class="org-grid">
+        <div class="org-card reveal">
+          <div class="org-avatar">UB</div>
+          <div class="org-info">
+            <h4>Umang bhudasan</h4>
+            <a href="tel:+916353039609">📞6353039609</a>
+          </div>
+        </div>
+        <div class="org-card reveal delay-1">
+          <div class="org-avatar">HP</div>
+          <div class="org-info">
+            <h4>Hasmukhbhai Parekh</h4>
+            <a href="tel:+919327169162">📞9327169162</a>
+          </div>
+        </div>
+        <div class="org-card reveal delay-2">
+          <div class="org-avatar">RP</div>
+          <div class="org-info">
+            <h4>Valand Rajeshbhai</h4>
+            <a href="tel:+919427358184">📞9427358184</a>
+          </div>
+        </div>
+        <div class="org-card reveal delay-1">
+          <div class="org-avatar">VP</div>
+          <div class="org-info">
+            <h4>Parekh Vijaybhai</h4>
+            <a href="tel:+919409569018">📞9409569018</a>
+          </div>
+        </div>
+        <div class="org-card reveal delay-2">
+          <div class="org-avatar">DA</div>
+          <div class="org-info">
+            <h4>Dipakbhai (Ambaliyara)</h4>
+            <a href="tel:+919427687649">📞9427687649</a>
+          </div>
+        </div>
+        <div class="org-card reveal">
+          <div class="org-avatar">UH</div>
+          <div class="org-info">
+            <h4>Umang (HDFC)</h4>
+            <a href="tel:+916355273040">📞6355273040</a>
+          </div>
+        </div>
+        <div class="org-card reveal delay-1">
+          <div class="org-avatar">RK</div>
+          <div class="org-info">
+            <h4>Rashmin Sharma</h4>
+            <a href="tel:+916353754317">📞6353754317</a>
+          </div>
+        </div>
+        <div class="org-card reveal delay-2">
+          <div class="org-avatar">KV</div>
+          <div class="org-info">
+            <h4>Keyur valand</h4>
+            <span class="role-badge">Social Media</span>
+            <a href="tel:+919327362908">📞9327362908</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── VENUE ─── -->
+  <section class="section venue" id="location">
+    <div class="container">
+      <div class="section-tag">Find Us</div>
+      <h2 class="section-title">Match <span class="accent">Venue</span></h2>
+      <div class="venue-card reveal">
+        <div class="venue-info">
+          <div class="venue-icon-wrap">🏟</div>
+          <h3>Cricket Ground</h3>
+          <p>Savaso Juth Limbach Samaj Ground</p>
+          <p class="venue-dates">📅 21 March – 31 March 2026</p>
+          <a href="https://maps.app.goo.gl/XBLzC3tL499uUARC7?g_st=iw" target="_blank" rel="noopener" class="btn-map">
+            📍 Open in Google Maps
+          </a>
+        </div>
+        <div class="venue-map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3000!2d72.5!3d23.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDAwJzAwLjAiTiA3MsKwMzAnMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
+            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <a href="https://maps.app.goo.gl/XBLzC3tL499uUARC7?g_st=iw" target="_blank" class="map-overlay-link">
+            <span>📍 View on Google Maps</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BOOK TICKET ─── -->
+  <section class="section booking" id="book">
+    <div class="container">
+      <div class="section-tag">Dinner Ticket</div>
+      <h2 class="section-title">Book Your <span class="accent">Ticket</span></h2>
+      <p class="booking-sub">Fill in your details below. Each Dinner ticket is just <strong>₹20 per person</strong>.</p>
+
+      <div class="booking-wrapper">
+
+        <!-- LEFT: PAYMENT INFO -->
+        <div class="payment-info reveal">
+          <div class="payment-card">
+            <div class="payment-header">
+              <span class="payment-badge">STEP 1 — PAY FIRST</span>
+            </div>
+            <p class="payment-note">Scan the QR code below using any UPI app (Google Pay, PhonePe, Paytm, etc.) and pay the amount based on the number of persons.</p>
+            <div class="qr-wrap">
+              <img src="qr.jpeg" alt="UPI QR Code – Umang Valand" class="qr-img" />
+            </div>
+            <div class="upi-name">
+              <span class="upi-label">Or</span>
+			  <span class="upi-label">
+			  <a href="upi://pay?pa=6353587728@ibl&pn=Umang%20Valand&cu=INR">
+  <button style="padding:5px 15px; font-size:12px;">
+    Pay with UPI
+  </button>
+</a></span>
+
+              <strong>Umang Valand</strong>
+            </div>
+            <div class="price-guide">
+              <div class="price-row"><span>1 Person</span><strong>₹20</strong></div>
+              <div class="price-row"><span>2 Persons</span><strong>₹40</strong></div>
+              <div class="price-row"><span>3 Persons</span><strong>₹60</strong></div>
+              <div class="price-row"><span>4 Persons</span><strong>₹80</strong></div>
+              <div class="price-row"><span>5+ Persons</span><strong>₹20 × n</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: FORM -->
+        <div class="booking-form-wrap reveal delay-2">
+          <div class="form-card">
+            <div class="form-header">
+              <span class="payment-badge">STEP 2 — FILL &amp; SUBMIT</span>
+            </div>
+
+            <div class="form-group">
+              <label for="name">Full Name <span class="req">*</span></label>
+              <input type="text" id="name" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">WhatsApp / Phone Number <span class="req">*</span></label>
+              <input type="tel" id="phone" placeholder="e.g. 9876543210" maxlength="10" required />
+            </div>
+
+            <div class="form-group">
+              <label for="persons">Number of Persons <span class="req">*</span></label>
+              <div class="counter-wrap">
+                <button type="button" class="counter-btn" id="decreaseBtn">−</button>
+                <span class="counter-val" id="personCount">1</span>
+                <button type="button" class="counter-btn" id="increaseBtn">+</button>
+              </div>
+            </div>
+
+            <div class="amount-display">
+              <span>Total Amount to Pay:</span>
+              <strong id="totalAmount">₹20</strong>
+            </div>
+
+            <div class="form-group">
+              <label for="screenshot">Payment Screenshot <span class="req">*</span></label>
+              <div class="file-upload-wrap" id="fileUploadWrap">
+                <input type="file" id="screenshot" accept="image/*" required />
+                <div class="file-upload-ui" id="fileUploadUI">
+                  <span class="upload-icon">📸</span>
+                  <p>Tap to upload payment screenshot</p>
+                  <span class="upload-hint">JPG, PNG, WEBP supported</span>
+                </div>
+                <div class="file-preview" id="filePreview" style="display:none;">
+                  <img id="previewImg" src="" alt="Payment screenshot preview" />
+                  <button type="button" id="removeFile" class="remove-file">✕ Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-book" id="submitBtn">
+              <span id="btnText">✅ Confirm Booking via WhatsApp</span>
+              <div class="btn-loader" id="btnLoader" style="display:none;"></div>
+            </button>
+
+            <p class="form-disclaimer">Your booking details + payment screenshot will be sent directly to the organizer on WhatsApp for confirmation.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SUCCESS MODAL ─── -->
+  <div class="modal-overlay" id="successModal" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-icon">🎉</div>
+      <h3>Booking Sent!</h3>
+      <p>Your WhatsApp message has been prepared with all booking details. Confirm and send it to complete your booking!</p>
+      <button class="btn-primary" id="closeModal">Done</button>
+    </div>
+  </div>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">🏏 VPL Season 2</div>
+      <p class="footer-org">Savaso Juth Limbach Samaj</p>
+      <p class="footer-org">-- YUVA CRICKET --</p>
+      <p class="footer-dates">21 March – 31 March · 2026</p>
+      
+      <p class="footer-credit">Made with ❤️ for the VPL Community</p>
+
+<p style="font-family: Arial, sans-serif; font-size:12px; color:#666; margin:0;">
+  Developed By -
+  <a href="tel:+916353679961" style="color:lightyellow; text-decoration:none;">Yash Valand</a>
+</p>
+
+
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
